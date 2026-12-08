@@ -23,6 +23,7 @@ h2{font-size:16px;margin:0 0 12px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:500}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 svg text{font-size:11px;fill:var(--muted)}
 .err{color:var(--bad)}
+.banner{background:#fff4e5;border:1px solid #f5c27a;color:#8a4b00;padding:10px 14px;border-radius:10px;margin-bottom:16px;font-size:14px}
 </style>
 </head>
 <body>
@@ -64,6 +65,7 @@ if(SHEET_POS_CSV&&SHEET_TRANSAKSI_CSV){
 function color(k){return k==="CSR"?"var(--csr)":"var(--admin)"}
 function init(){
   document.getElementById("judul").textContent=D.judul;
+  if(D.contoh){const b=document.createElement("div");b.className="banner";b.textContent="Ini masih DATA CONTOH, bukan angka sebenarnya. Data asli akan segera dimasukkan.";document.querySelector("main").prepend(b)}
   document.getElementById("sub").textContent="Tahun anggaran "+D.tahun+" · data diperbarui "+new Date(D.diperbarui).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
   const kats=["Semua",...new Set(D.pos.map(p=>p.kategori))];
   const f=document.getElementById("filters");

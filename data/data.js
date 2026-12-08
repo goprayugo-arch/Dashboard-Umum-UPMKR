@@ -1,5 +1,6 @@
 window.DATA = {
   "judul": "Monitoring Biaya Admin & CSR",
+  "contoh": true,
   "tahun": 2026,
   "diperbarui": "2026-12-08",
   "pos": [
